@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Academy – Quality Coaching Center | Villupuram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --accent: #f97316;
+            --success: #059669;
+            --light-bg: #f9fafb;
+            --border: #e5e7eb;
+            --text-dark: #111827;
+            --text-light: #6b7280;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: #fff;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(30,64,175,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(249,115,22,0.03) 0%, transparent 50%);
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 1rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ===== HERO / HOME SECTION ===== */
+        #home {
+            background: 
+                linear-gradient(135deg, rgba(30,64,175,0.85) 0%, rgba(30,58,138,0.85) 100%),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:rgba(255,255,255,0.1);stop-opacity:1" /><stop offset="100%" style="stop-color:rgba(255,255,255,0.05);stop-opacity:1" /></linearGradient></defs><rect width="1200" height="600" fill="url(%23grad)"/><circle cx="100" cy="100" r="80" fill="rgba(255,255,255,0.05)"/><circle cx="1100" cy="500" r="150" fill="rgba(255,255,255,0.05)"/><path d="M0,300 Q300,250 600,300 T1200,300" stroke="rgba(255,255,255,0.1)" stroke-width="2" fill="none"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-tagline {
+            background: rgba(255,255,255,0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background: rgba(255,255,255,0.15);
+            padding: 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-text {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249,115,22,0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== ADMISSION BANNER ===== */
+        .admission-banner {
+            background: linear-gradient(90deg, #f97316, #fb923c);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            animation: pulse-subtle 2s infinite;
+        }
+
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.95; }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 4rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        section h2::before {
+            content: attr(data-icon);
+            font-size: 2.2rem;
+        }
+
+        /* ===== ABOUT ===== */
+        #about {
+            background: var(--light-bg);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        .about-highlights {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .about-highlights li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .about-highlights li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            height: 300px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: 700;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%231e40af;stop-opacity:1" /><stop offset="100%" style="stop-color:%231e3a8a;stop-opacity:1" /></linearGradient></defs><rect width="400" height="300" fill="url(%23bgGrad)"/><circle cx="80" cy="80" r="50" fill="rgba(255,255,255,0.1)"/><rect x="50" y="150" width="300" height="100" fill="rgba(255,255,255,0.08)" rx="10"/><circle cx="320" cy="250" r="30" fill="rgba(255,255,255,0.06)"/><text x="200" y="160" font-size="24" fill="rgba(255,255,255,0.3)" text-anchor="middle" font-family="Arial">Quality Education Hub</text></svg>');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== COURSES ===== */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .course-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 16px rgba(30,64,175,0.1);
+            transform: translateY(-4px);
+        }
+
+        .course-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .course-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== RESULTS ===== */
+        #results {
+            background: var(--light-bg);
+        }
+
+        .results-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.05rem;
+            color: var(--text-light);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .toppers-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .toppers-section h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .topper-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+
+        .topper-card {
+            background: linear-gradient(135deg, #f9fafb, white);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .topper-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .topper-info {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        .gallery-item > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(30,64,175,0.2);
+        }
+
+        .gallery-label {
+            position: absolute;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* ===== CONTACT ===== */
+        #contact {
+            background: var(--light-bg);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .contact-details a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-details a:hover {
+            color: var(--accent);
+        }
+
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            min-height: 400px;
+        }
+
+        .contact-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 1.8rem;
+                margin-top: 1rem;
+            }
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            .hero-tagline {
+                font-size: 0.9rem;
+                padding: 0.6rem 1.2rem;
+            }
+            section {
+                padding: 2.5rem 1rem;
+            }
+            section h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1.2rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            .cta-buttons {
+                gap: 0.75rem;
+                margin-top: 1.5rem;
+            }
+            .btn {
+                padding: 0.65rem 1.5rem;
+                font-size: 0.9rem;
+                width: 100%;
+                max-width: 300px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 1.5rem 0;
+            }
+            .feature-item {
+                padding: 1.2rem;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .about-image {
+                height: 250px;
+            }
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .course-card {
+                padding: 1.5rem;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .stat-card {
+                padding: 1.5rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+            .topper-list {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .map-container iframe {
+                min-height: 300px;
+            }
+            .contact-cta {
+                flex-direction: column;
+            }
+            .contact-cta .btn {
+                max-width: 100%;
+            }
+            .admission-banner {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.5rem;
+            }
+            .hero-icon {
+                font-size: 2.5rem;
+            }
+            nav {
+                padding: 0.75rem 0;
+            }
+            .logo {
+                font-size: 1rem;
+            }
+            .logo-icon {
+                font-size: 1.3rem;
+            }
+            section {
+                padding: 2rem 0.8rem;
+            }
+            section h2 {
+                font-size: 1.3rem;
+            }
+            .cta-buttons {
+                gap: 0.5rem;
+            }
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .contact-item {
+                gap: 1rem;
+            }
+            .contact-icon {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">🏫</span>
+                <span>National Academy</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ADMISSION BANNER -->
+    <div class="admission-banner">
+        🎯 Admissions Open 2026 – Limited Seats Available
+    </div>
+
+    <!-- HOME / HERO SECTION -->
+    <section id="home">
+        <div class="hero-content">
+            <div class="hero-icon">🏫</div>
+            <h1 class="hero-title">National Academy</h1>
+            <p class="hero-subtitle">Coaching Center for Excellence</p>
+            <div class="hero-tagline">Build Your Future with Quality Coaching</div>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <div class="feature-text">Experienced Faculty</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📈</div>
+                    <div class="feature-text">High Success Rate</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👥</div>
+                    <div class="feature-text">Personal Attention</div>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="tel:+919750580349" class="btn btn-primary">📞 Call Now</a>
+                <a href="https://wa.me/919750580349?text=Hi%20National%20Academy%2C%20I%27m%20interested%20in%20your%20coaching%20programs.%20Can%20you%20share%20more%20details%3F" class="btn btn-secondary" target="_blank">💬 WhatsApp Enquiry</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 data-icon="📘">About Academy</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><strong>National Academy</strong> is a trusted coaching center in Villupuram helping students achieve academic success.</p>
+                <p>With experienced teachers and structured courses, we focus on strong fundamentals and exam results. Our personalized approach ensures every student gets the attention they deserve.</p>
+                <ul class="about-highlights">
+                    <li>Expert faculty with 10+ years experience</li>
+                    <li>Small batch sizes for personalized attention</li>
+                    <li>Regular progress tracking & parent updates</li>
+                    <li>Mock exams & test analysis</li>
+                    <li>Affordable coaching with premium quality</li>
+                </ul>
+            </div>
+            <div class="about-image">NA</div>
+        </div>
+    </section>
+
+    <!-- COURSES SECTION -->
+    <section id="courses">
+        <h2 data-icon="🎓">Courses Offered</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-icon">📚</div>
+                <h3>10th Standard</h3>
+                <p>Comprehensive coaching for board exams with focus on fundamentals and scoring strategies.</p>
+                <a href="https://wa.me/919750580349?text=I%20am%20interested%20in%2010th%20Standard%20coaching%20program" class="btn btn-primary" target="_blank">Enquire</a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">📖</div>
+                <h3>11th & 12th Tuition</h3>
+                <p>Advanced tuition for higher secondary with specialized subject guidance.</p>
+                <a href="https://wa.me/919750580349?text=I%20am%20interested%20in%2011th%20%26%2012th%20tuition%20program" class="btn btn-primary" target="_blank">Enquire</a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🔬</div>
+                <h3>NEET / JEE Foundation</h3>
+                <p>Foundation courses for competitive exams with quality practice materials.</p>
+                <a href="https://wa.me/919750580349?text=I%20am%20interested%20in%20NEET%20JEE%20Foundation%20course" class="btn btn-primary" target="_blank">Enquire</a>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🏆</div>
+                <h3>Competitive Exams</h3>
+                <p>Specialized coaching for various competitive exams and government job preparation.</p>
+                <a href="https://wa.me/919750580349?text=I%20am%20interested%20in%20Competitive%20Exams%20coaching" class="btn btn-primary" target="_blank">Enquire</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS / ACHIEVEMENTS SECTION -->
+    <section id="results">
+        <h2 data-icon="🏆">Results & Achievements</h2>
+        <div class="results-intro">
+            Many of our students have scored 90%+ marks in board exams. See the success stories below.
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Students Trained</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Toppers (90%+)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15 yrs</div>
+                <div class="stat-label">Experience</div>
+            </div>
+        </div>
+
+        <div class="toppers-section">
+            <h3>🌟 Meet Our Toppers</h3>
+            <div class="topper-list">
+                <div class="topper-card">
+                    <div class="topper-name">Arjun Sharma</div>
+                    <div class="topper-info">10th Board: 94% ✓</div>
+                    <div class="topper-info">2024 Batch</div>
+                </div>
+                <div class="topper-card">
+                    <div class="topper-name">Priya Krishnan</div>
+                    <div class="topper-info">12th Board: 97% ✓</div>
+                    <div class="topper-info">2024 Batch</div>
+                </div>
+                <div class="topper-card">
+                    <div class="topper-name">Rahul Pandey</div>
+                    <div class="topper-info">JEE Mains: 95 %ile ✓</div>
+                    <div class="topper-info">2024 Batch</div>
+                </div>
+                <div class="topper-card">
+                    <div class="topper-name">Sneha Gupta</div>
+                    <div class="topper-info">NEET: 650+ Score ✓</div>
+                    <div class="topper-info">2024 Batch</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery">
+        <h2 data-icon="📷">Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22><defs><linearGradient id=%22g1%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%231e40af;stop-opacity:1%22 /><stop offset=%22100%25%22 style=%22stop-color:%231e3a8a;stop-opacity:1%22 /></linearGradient></defs><rect width=%22300%22 height=%22300%22 fill=%22url(%23g1)%22/><rect x=%2240%22 y=%2240%22 width=%22220%22 height=%22160%22 fill=%22rgba(255,255,255,0.2)%22 rx=%225%22/><circle cx=%22150%22 cy=%22180%22 r=%2240%22 fill=%22rgba(255,255,255,0.15)%22/><rect x=%2260%22 y=%22230%22 width=%22180%22 height=%2230%22 fill=%22rgba(255,255,255,0.1)%22 rx=%223%22/></svg>');  background-size: cover;">
+                <div style="text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">📸</div>
+                <div class="gallery-label">Classroom</div>
+            </div>
+            <div class="gallery-item" style="background: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22><defs><linearGradient id=%22g2%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%23f97316;stop-opacity:1%22 /><stop offset=%22100%25%22 style=%22stop-color:%23fb923c;stop-opacity:1%22 /></linearGradient></defs><rect width=%22300%22 height=%22300%22 fill=%22url(%23g2)%22/><circle cx=%2275%22 cy=%2275%22 r=%2235%22 fill=%22rgba(255,255,255,0.2)%22/><rect x=%2280%22 y=%22150%22 width=%22140%22 height=%2280%22 fill=%22rgba(255,255,255,0.15)%22 rx=%225%22/><polygon points=%22150,80 200,120 100,120%22 fill=%22rgba(255,255,255,0.1)%22/></svg>');  background-size: cover;">
+                <div style="text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">🎓</div>
+                <div class="gallery-label">Activities</div>
+            </div>
+            <div class="gallery-item" style="background: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22><defs><linearGradient id=%22g3%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%23059669;stop-opacity:1%22 /><stop offset=%22100%25%22 style=%22stop-color:%23047857;stop-opacity:1%22 /></linearGradient></defs><rect width=%22300%22 height=%22300%22 fill=%22url(%23g3)%22/><path d=%22M 150 50 L 200 120 L 150 180 L 100 120 Z%22 fill=%22rgba(255,255,255,0.2)%22/><rect x=%2260%22 y=%22200%22 width=%22180%22 height=%2260%22 fill=%22rgba(255,255,255,0.1)%22 rx=%225%22/></svg>');  background-size: cover;">
+                <div style="text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">🏅</div>
+                <div class="gallery-label">Awards</div>
+            </div>
+            <div class="gallery-item" style="background: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22><defs><linearGradient id=%22g4%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%237c3aed;stop-opacity:1%22 /><stop offset=%22100%25%22 style=%22stop-color:%236d28d9;stop-opacity:1%22 /></linearGradient></defs><rect width=%22300%22 height=%22300%22 fill=%22url(%23g4)%22/><circle cx=%22100%22 cy=%22100%22 r=%2230%22 fill=%22rgba(255,255,255,0.2)%22/><circle cx=%22200%22 cy=%22120%22 r=%2225%22 fill=%22rgba(255,255,255,0.15)%22/><circle cx=%22150%22 cy=%22220%22 r=%2235%22 fill=%22rgba(255,255,255,0.1)%22/></svg>');  background-size: cover;">
+                <div style="text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">👥</div>
+                <div class="gallery-label">Events</div>
+            </div>
+            <div class="gallery-item" style="background: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22><defs><linearGradient id=%22g5%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%230891b2;stop-opacity:1%22 /><stop offset=%22100%25%22 style=%22stop-color:%230e7490;stop-opacity:1%22 /></linearGradient></defs><rect width=%22300%22 height=%22300%22 fill=%22url(%23g5)%22/><rect x=%2250%22 y=%2260%22 width=%22200%22 height=%22180%22 fill=%22rgba(255,255,255,0.1)%22 rx=%2210%22/><line x1=%2270%22 y1=%2280%22 x2=%22230%22 y2=%2280%22 stroke=%22rgba(255,255,255,0.2)%22 stroke-width=%222%22/><line x1=%2270%22 y1=%22110%22 x2=%22230%22 y2=%22110%22 stroke=%22rgba(255,255,255,0.2)%22 stroke-width=%222%22/></svg>');  background-size: cover;">
+                <div style="text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">📚</div>
+                <div class="gallery-label">Study</div>
+            </div>
+            <div class="gallery-item" style="background: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22><defs><linearGradient id=%22g6%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%23dc2626;stop-opacity:1%22 /><stop offset=%22100%25%22 style=%22stop-color:%23b91c1c;stop-opacity:1%22 /></linearGradient></defs><rect width=%22300%22 height=%22300%22 fill=%22url(%23g6)%22/><polygon points=%22150,40 180,120 260,120 200,170 230,250 150,200 70,250 100,170 40,120 120,120%22 fill=%22rgba(255,255,255,0.2)%22/><rect x=%2270%22 y=%22260%22 width=%22160%22 height=%2020%22 fill=%22rgba(255,255,255,0.1)%22 rx=%223%22/></svg>');  background-size: cover;">
+                <div style="text-align: center; color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">🎉</div>
+                <div class="gallery-label">Celebrations</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 data-icon="📍">Contact Us</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h3>Address</h3>
+                        <p>Mambalapattu Rd, Selva Nagar<br>Villupuram, Tamil Nadu</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h3>Phone</h3>
+                        <p><a href="tel:+919750580349">+91 97505 80349</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div class="contact-details">
+                        <h3>WhatsApp</h3>
+                        <p><a href="https://wa.me/919750580349" target="_blank">Chat with us on WhatsApp</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-cta">
+                    <a href="https://wa.me/919750580349?text=Hi%20National%20Academy%2C%20I%27m%20interested%20to%20know%20more%20about%20your%20programs." class="btn btn-primary" target="_blank">💬 WhatsApp Enquiry</a>
+                    <a href="tel:+919750580349" class="btn btn-secondary">📞 Call Now</a>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3879.3698945363576!2d79.1334!3d12.9639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52f5b9e5e5e5e5%3A0x5e5e5e5e5e5e5e5e!2sMambalapattu%20Rd%2C%20Selva%20Nagar%2C%20Villupuram!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 National Academy. All Rights Reserved.</p>
+        <p>Empowering Students. Transforming Futures.</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
